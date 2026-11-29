@@ -1,11 +1,105 @@
-# Swag Labs test automation
+# Swag Labs test automation – Team 2
 
-Functional test automation for the Swag Labs demo web shop (https://www.saucedemo.com) using **Robot Framework** and **Playwright with TypeScript**.
-Team 2 project for the Fundamentals of Functional Testing course (TO00CD53-3002) at Laurea University of Applied Sciences.
+Functional test automation for the Swag Labs demo web shop (https://www.saucedemo.com), written in **Robot Framework** and in **Playwright with TypeScript**. Every test case is implemented in both tools so that the two approaches can be compared on the same tests.
 
-Team: Johnny Kuoppala, Lisa Shakya
+## Group
 
-The test plan, test execution log, defect log and test evidence (saved test reports) are stored in Microsoft Teams: Functional Testing Team 2 → General channel → Shared files.
+| | |
+|---|---|
+| Course | Fundamentals of Functional Testing, TO00CD53-3002, Laurea University of Applied Sciences |
+| Team | Team 2 |
+| Members | Johnny Kuoppala, Lisa Shakya |
+| Teachers | Kalpana Rathod, Matti Oosi |
+
+The team originally had three members and continued with two. Both members used both tools; the work was divided by workflow:
+
+| Member | Test cases | Workflows |
+|---|---|---|
+| Lisa Shakya | TC-01 – TC-07 | Login, sorting, product details |
+| Johnny Kuoppala | TC-08 – TC-15 | Logout and protected pages, Reset App State, cart, checkout, end-to-end purchase |
+
+## The two projects
+
+| Project | Folder | Instructions |
+|---|---|---|
+| Robot Framework Testing Project | [`robot/`](robot/) | [robot/README.md](robot/README.md) |
+| Playwright Testing Project | [`playwright/`](playwright/) | [playwright/README.md](playwright/README.md) |
+
+## Test strategy
+
+Summary of the test strategy in the Team 2 Test plan (the strategy sections of the plan were written by Lisa Shakya).
+
+**Application under test.** Swag Labs (https://www.saucedemo.com) is a demo web shop for practising test automation. A user logs in, browses six products, sorts them, opens product details, adds products to the cart and completes a three-step checkout. There is no real payment or back end.
+
+**Primary users.** Online shoppers who want to find and buy products quickly. The site also has test accounts with deliberately different behaviour, for example a locked-out user and users with built-in defects.
+
+**Automation objective.** Verify that the main user workflows work correctly, automate them as repeatable regression tests, and compare Robot Framework and Playwright by implementing every automated test case in both tools.
+
+**Important user journeys**
+
+| Journey | What is checked |
+|---|---|
+| Login | Successful login, wrong password, locked-out user, empty fields |
+| Product sorting | Products appear in the correct order by price and by name |
+| Product details | Name and price on the details page match the product list |
+| Logout | The user returns to the login page and cannot open the shop without logging in |
+| Reset App State | The application returns to its initial state and the cart is emptied |
+| Shopping and checkout | Products are added and removed, required fields are validated, totals are correct and the purchase completes |
+
+**Scope.** In scope: login, sorting, product details, logout and protected pages, Reset App State, cart and checkout. Out of scope: performance and load testing, security testing, real payments, the internal database, other browsers and mobile devices, the About link (external site), and search and user settings, which Swag Labs does not have.
+
+**Test levels and types.** System testing of the whole site from the user's point of view; functional testing with positive and negative tests; regression testing by re-running the automated suites; and manual exploratory testing of `problem_user` and `visual_user`. Test cases are prioritised High, Medium or Low by how important the feature is and how likely it is to fail.
+
+**Test design techniques.** Equivalence partitioning (user account classes), decision table (login input combinations), boundary values / required fields (checkout fields left empty in turn), state transition (cart and checkout states), use case testing (end-to-end purchase) and error guessing.
+
+**Justification for automation.** Login, sorting, product details, logout, cart and checkout are repeated in every regression cycle and have exact expected results (messages, item counts, totals), so they are automated. The behaviour of `problem_user` and `visual_user` is visual or unpredictable, so it is tested manually in exploratory sessions.
+
+**Assumptions.** The public site stays available and its texts, prices, tax and test accounts do not change during the project. Tests run in Chromium on the members' Windows computers, and each test starts with a fresh browser session.
+
+**Risks**
+
+| Risk | Mitigation |
+|---|---|
+| Team reduced from three to two members | Smaller test set (15 cases) and clear ownership by workflow |
+| Swag Labs site down or changed | Run tests early and often; keep locators and test data in one place |
+| Tool installation problems | Install both tools early and run a setup check test first |
+| Double workload from two tools | High-priority cases first in both tools |
+| Flaky tests caused by timing | Use the tools' auto-waiting instead of fixed sleeps |
+
+## Test cases
+
+The same 15 test cases are automated in both projects. TC-02 uses `locked_out_user`; all other tests use `standard_user`.
+
+| ID | Test case | Type | Priority | Owner |
+|---|---|---|---|---|
+| TC-01 | Valid login with standard_user | Positive | High | Lisa |
+| TC-02 | Locked-out user cannot log in | Negative | High | Lisa |
+| TC-03 | Login with wrong password | Negative | High | Lisa |
+| TC-04 | Login with empty username or password | Negative | Medium | Lisa |
+| TC-05 | Sort products by price, low to high | Positive | Medium | Lisa |
+| TC-06 | Sort products by name, Z to A | Positive | Low | Lisa |
+| TC-07 | Product details match the product list | Positive | Medium | Lisa |
+| TC-08 | Logout and protected page access | Positive + negative | High | Johnny |
+| TC-09 | Reset App State clears the cart | Positive | Low | Johnny |
+| TC-10 | Add products to cart | Positive | High | Johnny |
+| TC-11 | Remove a product from the cart | Positive | Medium | Johnny |
+| TC-12 | Complete a purchase end to end | Positive | High | Johnny |
+| TC-13 | Checkout required-field validation (data-driven) | Negative | High | Johnny |
+| TC-14 | Order overview totals are correct | Positive | Medium | Johnny |
+| TC-15 | Cancel checkout keeps the cart | Positive | Low | Johnny |
+
+Two exploratory sessions (EX-01 with `problem_user`, EX-02 with `visual_user`) were done manually and are not part of the automated suites.
+
+## Results
+
+Final regression run from `main` on 29.11.2026 (Chromium, Windows 11):
+
+| Project | Result | Run time |
+|---|---|---|
+| Robot Framework | 15 / 15 passed | 15.7 s |
+| Playwright | 17 / 17 passed (TC-13 runs as three tests) | 4.0 s |
+
+The test plan, execution log, defect log, exploratory session notes and saved test reports are stored in Microsoft Teams: Functional Testing Team 2 → General channel → Shared files.
 
 ## Tool versions
 
@@ -14,105 +108,21 @@ The test plan, test execution log, defect log and test evidence (saved test repo
 | Python | 3.14.7 |
 | Robot Framework | 7.5.1 |
 | Robot Framework Browser library | 21.0.0 |
+| Node.js | 26.13.0 |
 | Playwright (@playwright/test) | 1.65.1 |
 | Browser | Chromium |
 
-## Repository structure
-
-```
-swaglabs-test-automation/
-├── robot/                      Robot Framework (Browser library)
-│   ├── requirements.txt        Python packages
-│   ├── resources/
-│   │   ├── variables.resource  Shared test data (URL, users, password)
-│   │   └── common.resource     Shared keywords
-│   └── tests/                  Test suites (.robot)
-└── playwright/                 Playwright + TypeScript
-    ├── package.json
-    ├── playwright.config.ts
-    ├── pages/                  Page objects
-    ├── test-data/              Shared test data
-    └── tests/                  Test files (.spec.ts)
-```
-
-## Test files and owners
-
-Every automated test case is implemented in both tools. Each member works in their own files to avoid merge conflicts.
-
-| Test cases | Workflow | Owner | Robot Framework | Playwright |
-|---|---|---|---|---|
-| TC-01 – TC-04 | Authentication | Lisa | `robot/tests/authentication.robot` | `playwright/tests/auth.spec.ts` |
-| TC-05 – TC-07 | Sorting and product details | Lisa | `robot/tests/products.robot` | `playwright/tests/products.spec.ts` |
-| TC-08 – TC-09 | Logout and Reset App State | Johnny | `robot/tests/session.robot` | `playwright/tests/session.spec.ts` |
-| TC-10 – TC-11 | Shopping cart | Johnny | `robot/tests/cart.robot` | `playwright/tests/cart.spec.ts` |
-| TC-12 – TC-15 | Checkout | Johnny | `robot/tests/checkout.robot` | `playwright/tests/checkout.spec.ts` |
-
-Implemented so far (in both tools): TC-01 (setup check), TC-08 – TC-09 and TC-10 – TC-11. The status and results of every test case are tracked in the test execution log in Teams.
-
-## Setup (Windows)
-
-Get the code:
+## Getting started
 
 ```
 git clone https://github.com/Laurea-Team2-Testing/swaglabs-test-automation.git
 ```
 
-Requirements: Python 3.14, Node.js, Git and Visual Studio Code. When the folder is opened in VS Code, it suggests the Playwright and RobotCode extensions. Select Python 3.14 as the interpreter in VS Code (Ctrl+Shift+P → Python: Select Interpreter) so that RobotCode finds Robot Framework.
-
-If more than one Python version is installed, the commands below use `py -3.14 -m …` so that Python 3.14 is used.
-
-### Robot Framework
-
-```
-cd robot
-py -3.14 -m pip install -r requirements.txt
-py -3.14 -m Browser.entry init
-```
-
-The last command is the same as `rfbrowser init`. It downloads the browsers for the Browser library and takes a few minutes.
-
-### Playwright
-
-```
-cd playwright
-npm install
-npx playwright install chromium
-```
-
-## Running the tests
-
-### Robot Framework (in the `robot` folder)
-
-```
-py -3.14 -m robot --outputdir results tests
-```
-
-To watch the browser while the tests run:
-
-```
-py -3.14 -m robot --outputdir results --variable HEADLESS:False tests
-```
-
-To run one test file only, give the file instead of the folder, for example `tests/cart.robot`.
-
-The report is saved to `robot/results/report.html` and the log to `robot/results/log.html`.
-
-### Playwright (in the `playwright` folder)
-
-```
-npm test
-```
-
-To run one test file only: `npx playwright test tests/cart.spec.ts`.
-
-Other options: `npm run test:headed` (shows the browser), `npm run test:ui` (Playwright UI mode) and `npm run report` (opens the HTML report).
+Requirements: Python 3.14, Node.js, Git and Visual Studio Code. When the folder is opened in VS Code, it suggests the Playwright and RobotCode extensions. Setup and run commands for each tool are in [robot/README.md](robot/README.md) and [playwright/README.md](playwright/README.md).
 
 ## Way of working
 
-- Create a branch for your work, for example `lisa/authentication` or `johnny/checkout`.
-- Commit often with clear messages, for example `Add TC-13 checkout validation (Playwright)`.
-- Open a pull request to `main` and ask the other member to review it before merging.
-- Generated reports are not committed (see `.gitignore`). After a test run, copy the report used as evidence to the evidence folder in Teams and link it in the test execution log:
-  - Robot Framework: `robot/results/log.html` → for example `2026-11-18_TC-10_robot_log.html`
-  - Playwright: `playwright/playwright-report/index.html` → for example `2026-11-18_TC-10_playwright_report.html`
+- Each member works on their own branch, for example `lisa/products-authentication` or `johnny/checkout`, and in their own test files to avoid merge conflicts.
+- Changes go to `main` through pull requests.
+- Generated reports are not committed (see `.gitignore`). Reports used as evidence are copied to the evidence folder in Teams and linked in the execution log.
 - Locators use the `data-test` attributes of Swag Labs, for example `[data-test="username"]`.
