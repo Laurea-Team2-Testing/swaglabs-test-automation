@@ -25,7 +25,46 @@ The team originally had three members and continued with two. Both members used 
 | Robot Framework Testing Project | [`robot/`](robot/) | [robot/README.md](robot/README.md) |
 | Playwright Testing Project | [`playwright/`](playwright/) | [playwright/README.md](playwright/README.md) |
 
-<!-- TEST STRATEGY: Lisa adds the "Test strategy" section here (from the Team 2 Test plan). -->
+## Test strategy
+
+Summary of the test strategy in the Team 2 Test plan (the strategy sections of the plan were written by Lisa Shakya).
+
+**Application under test.** Swag Labs (https://www.saucedemo.com) is a demo web shop for practising test automation. A user logs in, browses six products, sorts them, opens product details, adds products to the cart and completes a three-step checkout. There is no real payment or back end.
+
+**Primary users.** Online shoppers who want to find and buy products quickly. The site also has test accounts with deliberately different behaviour, for example a locked-out user and users with built-in defects.
+
+**Automation objective.** Verify that the main user workflows work correctly, automate them as repeatable regression tests, and compare Robot Framework and Playwright by implementing every automated test case in both tools.
+
+**Important user journeys**
+
+| Journey | What is checked |
+|---|---|
+| Login | Successful login, wrong password, locked-out user, empty fields |
+| Product sorting | Products appear in the correct order by price and by name |
+| Product details | Name and price on the details page match the product list |
+| Logout | The user returns to the login page and cannot open the shop without logging in |
+| Reset App State | The application returns to its initial state and the cart is emptied |
+| Shopping and checkout | Products are added and removed, required fields are validated, totals are correct and the purchase completes |
+
+**Scope.** In scope: login, sorting, product details, logout and protected pages, Reset App State, cart and checkout. Out of scope: performance and load testing, security testing, real payments, the internal database, other browsers and mobile devices, the About link (external site), and search and user settings, which Swag Labs does not have.
+
+**Test levels and types.** System testing of the whole site from the user's point of view; functional testing with positive and negative tests; regression testing by re-running the automated suites; and manual exploratory testing of `problem_user` and `visual_user`. Test cases are prioritised High, Medium or Low by how important the feature is and how likely it is to fail.
+
+**Test design techniques.** Equivalence partitioning (user account classes), decision table (login input combinations), boundary values / required fields (checkout fields left empty in turn), state transition (cart and checkout states), use case testing (end-to-end purchase) and error guessing.
+
+**Justification for automation.** Login, sorting, product details, logout, cart and checkout are repeated in every regression cycle and have exact expected results (messages, item counts, totals), so they are automated. The behaviour of `problem_user` and `visual_user` is visual or unpredictable, so it is tested manually in exploratory sessions.
+
+**Assumptions.** The public site stays available and its texts, prices, tax and test accounts do not change during the project. Tests run in Chromium on the members' Windows computers, and each test starts with a fresh browser session.
+
+**Risks**
+
+| Risk | Mitigation |
+|---|---|
+| Team reduced from three to two members | Smaller test set (15 cases) and clear ownership by workflow |
+| Swag Labs site down or changed | Run tests early and often; keep locators and test data in one place |
+| Tool installation problems | Install both tools early and run a setup check test first |
+| Double workload from two tools | High-priority cases first in both tools |
+| Flaky tests caused by timing | Use the tools' auto-waiting instead of fixed sleeps |
 
 ## Test cases
 
