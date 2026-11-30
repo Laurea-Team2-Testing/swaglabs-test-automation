@@ -99,7 +99,19 @@ Final regression run from `main` on 29.11.2026 (Chromium, Windows 11):
 | Robot Framework | 15 / 15 passed | 15.7 s |
 | Playwright | 17 / 17 passed (TC-13 runs as three tests) | 4.0 s |
 
-The test plan, execution log, defect log, exploratory session notes and saved test reports are stored in Microsoft Teams: Functional Testing Team 2 → General channel → Shared files.
+The saved reports of this run are in [`evidence/`](evidence/).
+
+## Documentation and evidence
+
+| What | Where |
+|---|---|
+| Test plan (version 0.9) | [`docs/Team 2 Test plan.docx`](docs/) |
+| Test reports: Robot Framework logs and Playwright HTML reports | [`evidence/`](evidence/) – files named by date and test cases, for example `2026-11-29_full-run_robot_log.html` |
+| Exploratory session notes and screenshots | [`evidence/EX-01 session/`](evidence/EX-01%20session/), [`evidence/EX-02 session/`](evidence/EX-02%20session/) |
+| Lisa's test reports and confirmation sessions | [`evidence/Lisa Test Reports/`](evidence/Lisa%20Test%20Reports/) |
+| Test completion report, execution log, defect log and tool comparison | Returned in Canvas (Team 2 Test completion report and Team 2 Test documentation.xlsx) |
+
+GitHub shows the HTML reports as source code. To view one as a report, download the file (or the whole repository) and open it in a browser.
 
 ## Tool versions
 
@@ -124,5 +136,6 @@ Requirements: Python 3.14, Node.js, Git and Visual Studio Code. When the folder 
 
 - Each member works on their own branch, for example `lisa/products-authentication` or `johnny/checkout`, and in their own test files to avoid merge conflicts.
 - Changes go to `main` through pull requests.
-- Generated reports are not committed (see `.gitignore`). Reports used as evidence are copied to the evidence folder in Teams and linked in the execution log.
+- Test run output (`robot/results/`, `playwright/playwright-report/`) is not committed (see `.gitignore`). Reports kept as evidence are copied to `evidence/` with a date and test case name, and linked in the execution log.
+- During the project, the team used a shared Microsoft Teams folder for working files and communication.
 - Locators use the `data-test` attributes of Swag Labs, for example `[data-test="username"]`.

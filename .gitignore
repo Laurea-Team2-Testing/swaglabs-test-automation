@@ -23,3 +23,7 @@ venv/
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# Curated test evidence is kept in the repository (overrides the report rules above)
+!evidence/**/playwright-report/
+!evidence/**
