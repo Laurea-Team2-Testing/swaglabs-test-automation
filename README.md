@@ -105,7 +105,7 @@ The saved reports of this run are in [`evidence/`](evidence/).
 
 | What | Where |
 |---|---|
-| Test plan (version 0.9) | [`docs/Team 2 Test plan.docx`](docs/) |
+| Test plan (version 0.9) | [`docs/Team 2 - Swag Labs Test plan.docx`](docs/) |
 | Test reports: Robot Framework logs and Playwright HTML reports | [`evidence/`](evidence/) – files named by date and test cases, for example `2026-11-29_full-run_robot_log.html` |
 | Exploratory session notes and screenshots | [`evidence/EX-01 session/`](evidence/EX-01%20session/), [`evidence/EX-02 session/`](evidence/EX-02%20session/) |
 | Lisa's test reports and confirmation sessions | [`evidence/Lisa Test Reports/`](evidence/Lisa%20Test%20Reports/) |
