@@ -2,9 +2,71 @@
 
 Automated functional tests for the Swag Labs demo web shop (https://www.saucedemo.com), written with Playwright and TypeScript.
 
-**Group:** Team 2 – Johnny Kuoppala, Lisa Shakya · Fundamentals of Functional Testing, TO00CD53-3002, Laurea University of Applied Sciences · Teachers: Kalpana Rathod, Matti Oosi
+## Group
 
-The test strategy, group details and the full test case list are in the [main README](../README.md). The same test cases are also implemented in the [Robot Framework project](../robot/).
+| | |
+|---|---|
+| Course | Fundamentals of Functional Testing, TO00CD53-3002, Laurea University of Applied Sciences |
+| Team | Team 2 |
+| Members | Johnny Kuoppala, Lisa Shakya |
+| Teachers | Kalpana Rathod, Matti Oosi |
+
+Both members implemented their own test cases in both Robot Framework and Playwright:
+
+| Member | Test cases | Workflows |
+|---|---|---|
+| Lisa Shakya | TC-01 – TC-07 | Login, sorting, product details |
+| Johnny Kuoppala | TC-08 – TC-15 | Logout and protected pages, Reset App State, cart, checkout, end-to-end purchase |
+
+The same test cases are also implemented in the [Robot Framework project](../robot/). The repository's [main README](../README.md) has an overview of both projects.
+
+## Getting the code
+
+```
+git clone https://github.com/Laurea-Team2-Testing/swaglabs-test-automation.git
+cd swaglabs-test-automation/playwright
+```
+
+## Test strategy
+
+Summary of the test strategy in the Team 2 Test plan (the strategy sections of the plan were written by Lisa Shakya).
+
+**Application under test.** Swag Labs (https://www.saucedemo.com) is a demo web shop for practising test automation. A user logs in, browses six products, sorts them, opens product details, adds products to the cart and completes a three-step checkout. There is no real payment or back end.
+
+**Primary users.** Online shoppers who want to find and buy products quickly. The site also has test accounts with deliberately different behaviour, for example a locked-out user and users with built-in defects.
+
+**Automation objective.** Verify that the main user workflows work correctly, automate them as repeatable regression tests, and compare Robot Framework and Playwright by implementing every automated test case in both tools.
+
+**Important user journeys**
+
+| Journey | What is checked |
+|---|---|
+| Login | Successful login, wrong password, locked-out user, empty fields |
+| Product sorting | Products appear in the correct order by price and by name |
+| Product details | Name and price on the details page match the product list |
+| Logout | The user returns to the login page and cannot open the shop without logging in |
+| Reset App State | The application returns to its initial state and the cart is emptied |
+| Shopping and checkout | Products are added and removed, required fields are validated, totals are correct and the purchase completes |
+
+**Scope.** In scope: login, sorting, product details, logout and protected pages, Reset App State, cart and checkout. Out of scope: performance and load testing, security testing, real payments, the internal database, other browsers and mobile devices, the About link (external site), and search and user settings, which Swag Labs does not have.
+
+**Test levels and types.** System testing of the whole site from the user's point of view; functional testing with positive and negative tests; regression testing by re-running the automated suites; and manual exploratory testing of `problem_user` and `visual_user`. Test cases are prioritised High, Medium or Low by how important the feature is and how likely it is to fail.
+
+**Test design techniques.** Equivalence partitioning (user account classes), decision table (login input combinations), boundary values / required fields (checkout fields left empty in turn), state transition (cart and checkout states), use case testing (end-to-end purchase) and error guessing.
+
+**Justification for automation.** Login, sorting, product details, logout, cart and checkout are repeated in every regression cycle and have exact expected results (messages, item counts, totals), so they are automated. The behaviour of `problem_user` and `visual_user` is visual or unpredictable, so it is tested manually in exploratory sessions.
+
+**Assumptions.** The public site stays available and its texts, prices, tax and test accounts do not change during the project. Tests run in Chromium on the members' Windows computers, and each test starts with a fresh browser session.
+
+**Risks**
+
+| Risk | Mitigation |
+|---|---|
+| Team reduced from three to two members | Smaller test set (15 cases) and clear ownership by workflow |
+| Swag Labs site down or changed | Run tests early and often; keep locators and test data in one place |
+| Tool installation problems | Install both tools early and run a setup check test first |
+| Double workload from two tools | High-priority cases first in both tools |
+| Flaky tests caused by timing | Use the tools' auto-waiting instead of fixed sleeps |
 
 ## Project structure
 
@@ -78,7 +140,7 @@ await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(0);
 
 ## Setup (Windows)
 
-Requirements: Node.js and VS Code with the Playwright extension.
+Requirements: Node.js (tested with 26.13.0) and VS Code with the Playwright extension. The Playwright version (1.65.1) is set in `package.json`.
 
 In the `playwright` folder:
 

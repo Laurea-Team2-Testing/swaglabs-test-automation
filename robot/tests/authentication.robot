@@ -27,7 +27,7 @@ TC-03 Login with wrong password
 
 TC-04 Login with empty username or password
     [Documentation]    Verify that login is rejected when username or password is empty.
-    [Tags]    TC-04    high
+    [Tags]    TC-04    medium
 
     # Both username and password are empty
     Log In As    ${EMPTY}    ${EMPTY}
