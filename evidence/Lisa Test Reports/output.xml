@@ -1,0 +1,1131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.7 on win32)" generated="2026-11-21T22:09:10.535558" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="D:\Lisa\swaglabs-test-automation\robot\tests">
+<suite id="s1-s1" name="Authentication" source="D:\Lisa\swaglabs-test-automation\robot\tests\authentication.robot">
+<test id="s1-s1-t1" name="TC-01 Valid login with standard_user" line="10">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:10.754817" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\dc448d9d-b4ef-4ad8-9e33-413c816ab0cb"}</msg>
+<msg time="2026-11-21T22:09:10.755999" level="INFO">Starting Browser process C:\Users\prati\RobotTesting\.venv314\Lib\site-packages\BrowserBatteries\bin\wrapper\index.js using at 127.0.0.1:54130</msg>
+<msg time="2026-11-21T22:09:11.346299" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\dc448d9d-b4ef-4ad8-9e33-413c816ab0cb"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:10.754257" elapsed="0.592545"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:11.768633" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:11.768702" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:11.347251" elapsed="0.421583"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:10.753728" elapsed="1.015223"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:11.770149" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:11.769769" elapsed="0.042928"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:11.813302" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:11.812882" elapsed="0.006356"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:11.819822" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:11.819422" elapsed="1.227617"/>
+</kw>
+<arg>${STANDARD_USER}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:11.769361" elapsed="1.277796"/>
+</kw>
+<kw name="Product List Should Be Shown" owner="common">
+<kw name="Get Url" owner="Browser">
+<arg>contains</arg>
+<arg>/inventory.html</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.047742" elapsed="0.001541"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:13.093835" level="INFO">Text: ['Products']</msg>
+<arg>[data-test="title"]</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.049448" elapsed="0.044485"/>
+</kw>
+<doc>Checks that the product list page is open.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.047466" elapsed="0.046554"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:13.126639" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.094391" elapsed="0.032394"/>
+</kw>
+<doc>Verify that a valid user can log in and reach the product list.</doc>
+<tag>high</tag>
+<tag>TC-01</tag>
+<status status="PASS" start="2026-11-21T22:09:10.752917" elapsed="2.374039"/>
+</test>
+<test id="s1-s1-t2" name="TC-02 Locked-out user cannot log in" line="16">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:13.134333" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\99bf395e-f938-4f76-8a92-1490db0e15cf"}</msg>
+<msg time="2026-11-21T22:09:13.191977" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\99bf395e-f938-4f76-8a92-1490db0e15cf"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.133839" elapsed="0.058356"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:13.458579" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:13.458649" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.192447" elapsed="0.266315"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.133527" elapsed="0.325319"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:13.459932" level="INFO">Fills the text 'locked_out_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.459494" elapsed="0.039795"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:13.499894" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.499473" elapsed="0.006350"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:13.506400" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.506006" elapsed="0.076385"/>
+</kw>
+<arg>${LOCKED_OUT_USER}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.459142" elapsed="0.123385"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:13.598883" level="INFO">Text: ['Epic sadface: Sorry, this user has been locked out.']</msg>
+<arg>[data-test="error"]</arg>
+<arg>==</arg>
+<arg>Epic sadface: Sorry, this user has been locked out.</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.582767" elapsed="0.016241"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:13.734398" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.599486" elapsed="0.135071"/>
+</kw>
+<doc>Verify that a locked-out user cannot log in.</doc>
+<tag>high</tag>
+<tag>TC-02</tag>
+<status status="PASS" start="2026-11-21T22:09:13.131120" elapsed="0.603634"/>
+</test>
+<test id="s1-s1-t3" name="TC-03 Login with wrong password" line="22">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:13.740326" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\3e4c5ab0-b0a9-4258-b319-df1c9c1cb2a1"}</msg>
+<msg time="2026-11-21T22:09:13.805272" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\3e4c5ab0-b0a9-4258-b319-df1c9c1cb2a1"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.739874" elapsed="0.065646"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:13.938683" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:13.938756" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.805763" elapsed="0.133108"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.739575" elapsed="0.199380"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:13.940074" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.939646" elapsed="0.038158"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:13.978457" level="INFO">Fills the text 'wrong_password' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.977989" elapsed="0.006466"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:13.985041" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.984636" elapsed="0.060891"/>
+</kw>
+<arg>${STANDARD_USER}</arg>
+<arg>wrong_password</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:13.939237" elapsed="0.106424"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.063673" level="INFO">Text: ['Epic sadface: Username and password do not match any user in this service']</msg>
+<arg>[data-test="error"]</arg>
+<arg>==</arg>
+<arg>Epic sadface: Username and password do not match any user in this service</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.045971" elapsed="0.017823"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:14.096369" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.064199" elapsed="0.032316"/>
+</kw>
+<doc>Verify that a user cannot log in with an incorrect password.</doc>
+<tag>high</tag>
+<tag>TC-03</tag>
+<status status="PASS" start="2026-11-21T22:09:13.737889" elapsed="0.358812"/>
+</test>
+<test id="s1-s1-t4" name="TC-04 Login with empty username or password" line="28">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:14.102342" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\5ee9fe68-7f44-45ba-b7de-85d495b89031"}</msg>
+<msg time="2026-11-21T22:09:14.165037" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\5ee9fe68-7f44-45ba-b7de-85d495b89031"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.101890" elapsed="0.063370"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:14.298158" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:14.298229" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.165483" elapsed="0.132867"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.101616" elapsed="0.196825"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.299431" level="INFO">Fills the text '' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.299100" elapsed="0.038300"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.338035" level="INFO">Fills the text '' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.337614" elapsed="0.005299"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:14.343492" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.343091" elapsed="0.083880"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${EMPTY}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.298728" elapsed="0.128371"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.445319" level="INFO">Text: ['Epic sadface: Username is required']</msg>
+<arg>[data-test="error"]</arg>
+<arg>==</arg>
+<arg>Epic sadface: Username is required</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.427381" elapsed="0.018055"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.446436" level="INFO">Fills the text '' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.446124" elapsed="0.005435"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.452279" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.451736" elapsed="0.006243"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:14.458536" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.458153" elapsed="0.031490"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${PASSWORD}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.445780" elapsed="0.043967"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.495375" level="INFO">Text: ['Epic sadface: Username is required']</msg>
+<arg>[data-test="error"]</arg>
+<arg>==</arg>
+<arg>Epic sadface: Username is required</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.489991" elapsed="0.005494"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.496705" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.496338" elapsed="0.007304"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.504313" level="INFO">Fills the text '' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.503833" elapsed="0.006166"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:14.510692" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.510217" elapsed="0.030381"/>
+</kw>
+<arg>${STANDARD_USER}</arg>
+<arg>${EMPTY}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.495822" elapsed="0.044902"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.546186" level="INFO">Text: ['Epic sadface: Password is required']</msg>
+<arg>[data-test="error"]</arg>
+<arg>==</arg>
+<arg>Epic sadface: Password is required</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.540982" elapsed="0.005294"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:14.578582" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.546605" elapsed="0.032311"/>
+</kw>
+<doc>Verify that login is rejected when username or password is empty.</doc>
+<tag>high</tag>
+<tag>TC-04</tag>
+<status status="PASS" start="2026-11-21T22:09:14.100006" elapsed="0.479180"/>
+</test>
+<doc>Authentication test cases TC-01 to TC-04 (owner: Lisa).
+TC-01 also works as the setup check for the Robot Framework environment.</doc>
+<status status="PASS" start="2026-11-21T22:09:10.562274" elapsed="4.020292"/>
+</suite>
+<suite id="s1-s2" name="Products" source="D:\Lisa\swaglabs-test-automation\robot\tests\products.robot">
+<test id="s1-s2-t1" name="TC-05 Sort products by price, low to high" line="11">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:14.602221" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\4bea59ff-9dc9-440e-b790-013a31b91dc3"}</msg>
+<msg time="2026-11-21T22:09:14.662747" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\4bea59ff-9dc9-440e-b790-013a31b91dc3"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.601706" elapsed="0.061246"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:14.803220" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:14.803291" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.663181" elapsed="0.140222"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.600943" elapsed="0.202545"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.804752" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.804262" elapsed="0.038691"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.843594" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.843172" elapsed="0.005705"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:14.849543" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.849120" elapsed="0.044559"/>
+</kw>
+<arg>${STANDARD_USER}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.803822" elapsed="0.089969"/>
+</kw>
+<kw name="Product List Should Be Shown" owner="common">
+<kw name="Get Url" owner="Browser">
+<arg>contains</arg>
+<arg>/inventory.html</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.894332" elapsed="0.001212"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.949451" level="INFO">Text: ['Products']</msg>
+<arg>[data-test="title"]</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.895652" elapsed="0.053929"/>
+</kw>
+<doc>Checks that the product list page is open.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.894067" elapsed="0.055626"/>
+</kw>
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-21T22:09:14.950398" level="INFO">Selects the option(s) Price (low to high) by attribute SelectAttribute.label from element [data-test="product-sort-container"].</msg>
+<arg>[data-test="product-sort-container"]</arg>
+<arg>label</arg>
+<arg>Price (low to high)</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.949941" elapsed="0.013694"/>
+</kw>
+<kw name="Get Elements" owner="Browser">
+<msg time="2026-11-21T22:09:14.970730" level="INFO">Found 6 Locators successfully.</msg>
+<msg time="2026-11-21T22:09:14.970997" level="INFO">@{price_elements} = [ [data-test="inventory-item-price"] &gt;&gt; nth=0 | [data-test="inventory-item-price"] &gt;&gt; nth=1 | [data-test="inventory-item-price"] &gt;&gt; nth=2 | [data-test="inventory-item-price"] &gt;&gt; nth=3 | [data-test="in...</msg>
+<var>@{price_elements}</var>
+<arg>[data-test="inventory-item-price"]</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns a list of selector strings, one for each element matched by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.963920" elapsed="0.007100"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-11-21T22:09:14.971578" level="INFO">@{prices} = [ ]</msg>
+<var>@{prices}</var>
+<doc>Creates and returns a list containing the given items.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.971272" elapsed="0.000325"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.979590" level="INFO">Text: ['$7.99']</msg>
+<msg time="2026-11-21T22:09:14.979798" level="INFO">${price} = $7.99</msg>
+<var>${price}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.972182" elapsed="0.007651"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${prices}</arg>
+<arg>${price}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.980052" elapsed="0.000363"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-price"] &gt;&gt; nth=0</var>
+<status status="PASS" start="2026-11-21T22:09:14.972006" elapsed="0.008464"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.987953" level="INFO">Text: ['$9.99']</msg>
+<msg time="2026-11-21T22:09:14.988087" level="INFO">${price} = $9.99</msg>
+<var>${price}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.980801" elapsed="0.007304"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${prices}</arg>
+<arg>${price}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.988294" elapsed="0.000260"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-price"] &gt;&gt; nth=1</var>
+<status status="PASS" start="2026-11-21T22:09:14.980613" elapsed="0.007986"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:14.994960" level="INFO">Text: ['$15.99']</msg>
+<msg time="2026-11-21T22:09:14.995093" level="INFO">${price} = $15.99</msg>
+<var>${price}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.988844" elapsed="0.006267"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${prices}</arg>
+<arg>${price}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.995270" elapsed="0.000275"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-price"] &gt;&gt; nth=2</var>
+<status status="PASS" start="2026-11-21T22:09:14.988715" elapsed="0.006879"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.001604" level="INFO">Text: ['$15.99']</msg>
+<msg time="2026-11-21T22:09:15.001729" level="INFO">${price} = $15.99</msg>
+<var>${price}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:14.995861" elapsed="0.005887"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${prices}</arg>
+<arg>${price}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.001906" elapsed="0.000210"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-price"] &gt;&gt; nth=3</var>
+<status status="PASS" start="2026-11-21T22:09:14.995703" elapsed="0.006445"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.007962" level="INFO">Text: ['$29.99']</msg>
+<msg time="2026-11-21T22:09:15.008078" level="INFO">${price} = $29.99</msg>
+<var>${price}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.002342" elapsed="0.005754"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${prices}</arg>
+<arg>${price}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.008245" elapsed="0.000203"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-price"] &gt;&gt; nth=4</var>
+<status status="PASS" start="2026-11-21T22:09:15.002230" elapsed="0.006250"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.015075" level="INFO">Text: ['$49.99']</msg>
+<msg time="2026-11-21T22:09:15.015207" level="INFO">${price} = $49.99</msg>
+<var>${price}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.008656" elapsed="0.006602"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${prices}</arg>
+<arg>${price}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.015505" elapsed="0.000301"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-price"] &gt;&gt; nth=5</var>
+<status status="PASS" start="2026-11-21T22:09:15.008559" elapsed="0.007291"/>
+</iter>
+<var>${element}</var>
+<value>@{price_elements}</value>
+<status status="PASS" start="2026-11-21T22:09:14.971763" elapsed="0.044122"/>
+</for>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${prices}[0]</arg>
+<arg>$7.99</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.016093" elapsed="0.000348"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${prices}[-1]</arg>
+<arg>$49.99</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.016644" elapsed="0.000313"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:15.166087" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.017236" elapsed="0.149075"/>
+</kw>
+<doc>Verify that products are sorted from lowest to highest price.</doc>
+<tag>medium</tag>
+<tag>TC-05</tag>
+<status status="PASS" start="2026-11-21T22:09:14.598498" elapsed="0.568050"/>
+</test>
+<test id="s1-s2-t2" name="TC-06 Sort products by name, Z to A" line="26">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:15.172065" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\c2afeec8-597c-4278-902f-b7adda0e999a"}</msg>
+<msg time="2026-11-21T22:09:15.234997" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\c2afeec8-597c-4278-902f-b7adda0e999a"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.171610" elapsed="0.063610"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:15.375687" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:15.375774" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.235461" elapsed="0.140433"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.171300" elapsed="0.204722"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.376950" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.376624" elapsed="0.038072"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.415301" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.414884" elapsed="0.005406"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:15.420852" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.420473" elapsed="0.072275"/>
+</kw>
+<arg>${STANDARD_USER}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.376308" elapsed="0.116548"/>
+</kw>
+<kw name="Product List Should Be Shown" owner="common">
+<kw name="Get Url" owner="Browser">
+<arg>contains</arg>
+<arg>/inventory.html</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.493457" elapsed="0.001286"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.547653" level="INFO">Text: ['Products']</msg>
+<arg>[data-test="title"]</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.494911" elapsed="0.052865"/>
+</kw>
+<doc>Checks that the product list page is open.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.493160" elapsed="0.054727"/>
+</kw>
+<kw name="Select Options By" owner="Browser">
+<msg time="2026-11-21T22:09:15.548738" level="INFO">Selects the option(s) Name (Z to A) by attribute SelectAttribute.label from element [data-test="product-sort-container"].</msg>
+<arg>[data-test="product-sort-container"]</arg>
+<arg>label</arg>
+<arg>Name (Z to A)</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Selects options from select element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.548196" elapsed="0.013381"/>
+</kw>
+<kw name="Get Elements" owner="Browser">
+<msg time="2026-11-21T22:09:15.568115" level="INFO">Found 6 Locators successfully.</msg>
+<msg time="2026-11-21T22:09:15.568355" level="INFO">@{name_elements} = [ [data-test="inventory-item-name"] &gt;&gt; nth=0 | [data-test="inventory-item-name"] &gt;&gt; nth=1 | [data-test="inventory-item-name"] &gt;&gt; nth=2 | [data-test="inventory-item-name"] &gt;&gt; nth=3 | [data-test="invent...</msg>
+<var>@{name_elements}</var>
+<arg>[data-test="inventory-item-name"]</arg>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns a list of selector strings, one for each element matched by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.561889" elapsed="0.006487"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-11-21T22:09:15.568934" level="INFO">@{names} = [ ]</msg>
+<var>@{names}</var>
+<doc>Creates and returns a list containing the given items.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.568630" elapsed="0.000326"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.576000" level="INFO">Text: ['Test.allTheThings() T-Shirt (Red)']</msg>
+<msg time="2026-11-21T22:09:15.576158" level="INFO">${name} = Test.allTheThings() T-Shirt (Red)</msg>
+<var>${name}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.569482" elapsed="0.006701"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names}</arg>
+<arg>${name}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.576427" elapsed="0.000431"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-name"] &gt;&gt; nth=0</var>
+<status status="PASS" start="2026-11-21T22:09:15.569321" elapsed="0.007657"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.583757" level="INFO">Text: ['Sauce Labs Onesie']</msg>
+<msg time="2026-11-21T22:09:15.583891" level="INFO">${name} = Sauce Labs Onesie</msg>
+<var>${name}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.577400" elapsed="0.006510"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names}</arg>
+<arg>${name}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.584067" elapsed="0.000202"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-name"] &gt;&gt; nth=1</var>
+<status status="PASS" start="2026-11-21T22:09:15.577151" elapsed="0.007151"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.590340" level="INFO">Text: ['Sauce Labs Fleece Jacket']</msg>
+<msg time="2026-11-21T22:09:15.590486" level="INFO">${name} = Sauce Labs Fleece Jacket</msg>
+<var>${name}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.584486" elapsed="0.006020"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names}</arg>
+<arg>${name}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.590671" elapsed="0.000237"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-name"] &gt;&gt; nth=2</var>
+<status status="PASS" start="2026-11-21T22:09:15.584384" elapsed="0.006563"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.598439" level="INFO">Text: ['Sauce Labs Bolt T-Shirt']</msg>
+<msg time="2026-11-21T22:09:15.598603" level="INFO">${name} = Sauce Labs Bolt T-Shirt</msg>
+<var>${name}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.591153" elapsed="0.007477"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names}</arg>
+<arg>${name}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.598832" elapsed="0.000255"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-name"] &gt;&gt; nth=3</var>
+<status status="PASS" start="2026-11-21T22:09:15.591033" elapsed="0.008088"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.604946" level="INFO">Text: ['Sauce Labs Bike Light']</msg>
+<msg time="2026-11-21T22:09:15.605096" level="INFO">${name} = Sauce Labs Bike Light</msg>
+<var>${name}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.599316" elapsed="0.005799"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names}</arg>
+<arg>${name}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.605272" elapsed="0.000214"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-name"] &gt;&gt; nth=4</var>
+<status status="PASS" start="2026-11-21T22:09:15.599210" elapsed="0.006308"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.610943" level="INFO">Text: ['Sauce Labs Backpack']</msg>
+<msg time="2026-11-21T22:09:15.611079" level="INFO">${name} = Sauce Labs Backpack</msg>
+<var>${name}</var>
+<arg>${element}</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.605707" elapsed="0.005390"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${names}</arg>
+<arg>${name}</arg>
+<doc>Adds `values` to the end of `list`.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.611274" elapsed="0.000224"/>
+</kw>
+<var name="${element}">[data-test="inventory-item-name"] &gt;&gt; nth=5</var>
+<status status="PASS" start="2026-11-21T22:09:15.605601" elapsed="0.005934"/>
+</iter>
+<var>${element}</var>
+<value>@{name_elements}</value>
+<status status="PASS" start="2026-11-21T22:09:15.569105" elapsed="0.042468"/>
+</for>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${names}[0]</arg>
+<arg>Test.allTheThings() T-Shirt (Red)</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.611841" elapsed="0.000356"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:15.759337" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.612401" elapsed="0.147121"/>
+</kw>
+<doc>Verify that product names are sorted in descending alphabetical order.</doc>
+<tag>low</tag>
+<tag>TC-06</tag>
+<status status="PASS" start="2026-11-21T22:09:15.169548" elapsed="0.590286"/>
+</test>
+<test id="s1-s2-t3" name="TC-07 Product details match the product list" line="40">
+<kw name="Open Swag Labs" owner="common" type="SETUP">
+<kw name="New Browser" owner="Browser">
+<msg time="2026-11-21T22:09:15.765548" level="INFO">{"browser": "chromium", "headless": true, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\ad1d3994-fa6d-4bb5-a60a-1ff7c8c4d827"}</msg>
+<msg time="2026-11-21T22:09:15.825660" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":true,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"D:\\Lisa\\swaglabs-test-automation\\robot\\results\\browser\\traces\\temp\\ad1d3994-fa6d-4bb5-a60a-1ff7c8c4d827"}</msg>
+<arg>${BROWSER}</arg>
+<arg>headless=${HEADLESS}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Create a new playwright Browser with specified options.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.764924" elapsed="0.060926"/>
+</kw>
+<kw name="New Page" owner="Browser">
+<msg time="2026-11-21T22:09:15.976277" level="INFO">Successfully initialized new page object and opened url: https://www.saucedemo.com</msg>
+<msg time="2026-11-21T22:09:15.976348" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<arg>${BASE_URL}</arg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Open a new Page.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.826121" elapsed="0.150339"/>
+</kw>
+<doc>Opens a new browser on the Swag Labs login page.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.764540" elapsed="0.212003"/>
+</kw>
+<kw name="Log In As" owner="common">
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:15.977887" level="INFO">Fills the text 'standard_user' in the given field.</msg>
+<arg>[data-test="username"]</arg>
+<arg>${username}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.977405" elapsed="0.040167"/>
+</kw>
+<kw name="Fill Text" owner="Browser">
+<msg time="2026-11-21T22:09:16.018211" level="INFO">Fills the text 'secret_sauce' in the given field.</msg>
+<arg>[data-test="password"]</arg>
+<arg>${password}</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.017759" elapsed="0.005367"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:16.023898" level="INFO">Clicks the element '[data-test="login-button"]'.</msg>
+<arg>[data-test="login-button"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.023365" elapsed="0.067157"/>
+</kw>
+<arg>${STANDARD_USER}</arg>
+<doc>Logs in with the given user. The password defaults to secret_sauce.</doc>
+<status status="PASS" start="2026-11-21T22:09:15.976875" elapsed="0.113781"/>
+</kw>
+<kw name="Product List Should Be Shown" owner="common">
+<kw name="Get Url" owner="Browser">
+<arg>contains</arg>
+<arg>/inventory.html</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.091269" elapsed="0.001480"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:16.149065" level="INFO">Text: ['Products']</msg>
+<arg>[data-test="title"]</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.092904" elapsed="0.056260"/>
+</kw>
+<doc>Checks that the product list page is open.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.090946" elapsed="0.058306"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:16.149917" level="INFO">Clicks the element '[data-test="item-4-title-link"]'.</msg>
+<arg>[data-test="item-4-title-link"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.149517" elapsed="0.024409"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:16.204670" level="INFO">Text: ['Sauce Labs Backpack']</msg>
+<arg>[data-test="inventory-item-name"]</arg>
+<arg>==</arg>
+<arg>Sauce Labs Backpack</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.174268" elapsed="0.030519"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:16.211007" level="INFO">Text: ['$29.99']</msg>
+<arg>[data-test="inventory-item-price"]</arg>
+<arg>==</arg>
+<arg>$29.99</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.205128" elapsed="0.005977"/>
+</kw>
+<kw name="Get Element States" owner="Browser">
+<msg time="2026-11-21T22:09:16.224276" level="INFO">States are: ['attached', 'visible', 'enabled', 'defocused']</msg>
+<arg>[data-test="add-to-cart"]</arg>
+<arg>contains</arg>
+<arg>visible</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Get the active states from the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.211419" elapsed="0.012962"/>
+</kw>
+<kw name="Click" owner="Browser">
+<msg time="2026-11-21T22:09:16.225216" level="INFO">Clicks the element '[data-test="back-to-products"]'.</msg>
+<arg>[data-test="back-to-products"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.224729" elapsed="0.013178"/>
+</kw>
+<kw name="Product List Should Be Shown" owner="common">
+<kw name="Get Url" owner="Browser">
+<arg>contains</arg>
+<arg>/inventory.html</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns the current URL.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.238620" elapsed="0.001518"/>
+</kw>
+<kw name="Get Text" owner="Browser">
+<msg time="2026-11-21T22:09:16.268503" level="INFO">Text: ['Products']</msg>
+<arg>[data-test="title"]</arg>
+<arg>==</arg>
+<arg>Products</arg>
+<tag>Assertion</tag>
+<tag>Getter</tag>
+<tag>PageContent</tag>
+<doc>Returns text attribute of the element found by ``selector``.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.240301" elapsed="0.028306"/>
+</kw>
+<doc>Checks that the product list page is open.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.238296" elapsed="0.030404"/>
+</kw>
+<kw name="Close Browser" owner="Browser" type="TEARDOWN">
+<msg time="2026-11-21T22:09:16.384122" level="INFO">Closed browser</msg>
+<tag>BrowserControl</tag>
+<tag>Setter</tag>
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-11-21T22:09:16.269114" elapsed="0.115171"/>
+</kw>
+<doc>Verify that the selected product details match the product list.</doc>
+<tag>medium</tag>
+<tag>TC-07</tag>
+<status status="PASS" start="2026-11-21T22:09:15.762742" elapsed="0.621720"/>
+</test>
+<doc>Product test cases TC-05 to TC-07 (owner: Lisa).</doc>
+<status status="PASS" start="2026-11-21T22:09:14.584998" elapsed="1.802333"/>
+</suite>
+<status status="PASS" start="2026-11-21T22:09:10.536619" elapsed="5.853069"/>
+</suite>
+<statistics>
+<total>
+<stat pass="7" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="4" fail="0" skip="0">high</stat>
+<stat pass="1" fail="0" skip="0">low</stat>
+<stat pass="2" fail="0" skip="0">medium</stat>
+<stat pass="1" fail="0" skip="0">TC-01</stat>
+<stat pass="1" fail="0" skip="0">TC-02</stat>
+<stat pass="1" fail="0" skip="0">TC-03</stat>
+<stat pass="1" fail="0" skip="0">TC-04</stat>
+<stat pass="1" fail="0" skip="0">TC-05</stat>
+<stat pass="1" fail="0" skip="0">TC-06</stat>
+<stat pass="1" fail="0" skip="0">TC-07</stat>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="7" fail="0" skip="0">Tests</stat>
+<stat name="Authentication" id="s1-s1" pass="4" fail="0" skip="0">Tests.Authentication</stat>
+<stat name="Products" id="s1-s2" pass="3" fail="0" skip="0">Tests.Products</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
